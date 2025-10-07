@@ -159,6 +159,7 @@
               command="show-modal"
               commandfor="mobile-menu"
               class="mobile-menu-button"
+              aria-expanded="false"
             >
               <span class="sr-only">Abrir menú</span>
               <svg
@@ -174,7 +175,7 @@
                   d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"
                   stroke-linecap="round"
                   stroke-linejoin="round"
-                />
+                ></path>
               </svg>
             </button>
           </div>
@@ -194,13 +195,17 @@
           </div>
           <div class="hidden lg:flex lg:flex-1 lg:justify-end">
             <a href="#contacto" class="text-sm/6 font-semibold text-white"
-              >Reservar Cita <span aria-hidden="true">&rarr;</span></a
+              >Reservar Cita <span aria-hidden="true">→</span></a
             >
           </div>
         </nav>
         <el-dialog>
-          <dialog id="mobile-menu" class="backdrop:bg-transparent lg:hidden">
-            <div tabindex="0" class="fixed inset-0 focus:outline-none">
+          <dialog
+            id="mobile-menu"
+            class="backdrop:bg-transparent lg:hidden"
+            style="right: var(--el-top-layer-scrollbar-offset, 0px)"
+          >
+            <div tabindex="0" class="fixed inset-0 focus:outline-none" style="">
               <el-dialog-panel
                 class="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto p-6 sm:max-w-sm sm:ring-1 sm:ring-gray-100/10"
                 style="background-color: var(--bg-dark)"
@@ -219,6 +224,7 @@
                     command="close"
                     commandfor="mobile-menu"
                     class="mobile-menu-close-button"
+                    aria-expanded="false"
                   >
                     <span class="sr-only">Cerrar menú</span>
                     <svg
@@ -234,7 +240,7 @@
                         d="M6 18 18 6M6 6l12 12"
                         stroke-linecap="round"
                         stroke-linejoin="round"
-                      />
+                      ></path>
                     </svg>
                   </button>
                 </div>
@@ -304,7 +310,6 @@
               );
             "
             class="relative left-[calc(50%-11rem)] aspect-1155/678 w-144.5 -translate-x-1/2 rotate-30 opacity-20 sm:left-[calc(50%-30rem)] sm:w-288.75"
-            style="background: var(--gradient-primary)"
           ></div>
         </div>
         <div class="mx-auto max-w-4xl py-32">
@@ -325,9 +330,12 @@
               Vive la experiencia estética que transforma tu
             </h1>
             <h1
-              class="text-5xl font-semibold tracking-tight text-balance text-white sm:text-7xl typewriter-word"
+              class="text-5xl font-semibold tracking-tight text-balance text-white sm:text-7xl typewriter-word typing"
               data-words="Imagen,Energía,Autoestima,Glow Up"
-            ></h1>
+              style="height: 86px; min-height: 86px; display: block"
+            >
+              Imagen
+            </h1>
             <p
               class="mt-8 text-lg font-medium text-pretty sm:text-xl/8"
               style="color: var(--text-lighter)"
@@ -382,7 +390,6 @@
               );
             "
             class="relative left-[calc(50%+3rem)] aspect-1155/678 w-144.5 -translate-x-1/2 opacity-15 sm:left-[calc(50%+36rem)] sm:w-288.75"
-            style="background: var(--gradient-accent)"
           ></div>
         </div>
       </div>
@@ -411,7 +418,7 @@
     <!-- Benefits Section -->
     <section class="benefits fade-in-up" data-gtm-event="view_benefits">
       <div class="section-header fade-in-up">
-        <h2>¿Por Qué Elegir Nurse Glow Up en Santiago Centro?</h2>
+        <h2>¿Lista para verte increíble sin cirugía?</h2>
         <p>Beneficios que marcan la diferencia en tu experiencia</p>
       </div>
       <div class="benefits-grid">
@@ -457,110 +464,170 @@
             <div class="benefit-badges">
               <span class="badge badge-popular">Más Popular</span>
             </div>
-            <div class="service-number">01</div>
-            <h3>Mesoterapia Facial y Corporal Santiago</h3>
+
+            <h3 id="mesoterapia-service">Mesoterapia Facial y Corporal</h3>
             <p class="service-tagline">Moldea zonas rebeldes sin cirugía</p>
             <p class="service-benefits">
               Reduce grasa localizada y celulitis. Reafirma tejidos. Inyecciones
               con principios activos seguros.
             </p>
-            <button
-              class="service-cta"
-              data-gtm-event="click_service_mesoterapia"
-            >
-              Quiero este tratamiento
-            </button>
+            <div class="service-buttons">
+              <button
+                class="service-cta-schedule"
+                data-gtm-event="click_schedule_direct"
+                data-gtm-service="mesoterapia"
+                data-schedule-link="https://nurse-glow-up.getskedu.com/"
+              >
+                Agendar Ahora
+              </button>
+              <button
+                class="service-cta-secondary"
+                data-gtm-event="click_service_mesoterapia"
+              >
+                Consultar por WhatsApp
+              </button>
+            </div>
           </div>
 
           <div class="service-detailed-card fade-in-up">
             <div class="benefit-badges">
               <span class="badge badge-recommended">Recomendado</span>
             </div>
-            <div class="service-number">02</div>
-            <h3>PRP Facial - Plasma Rico en Plaquetas Chile</h3>
+
+            <h3 id="prp-service">PRP Facial - Plasma Rico en Plaquetas</h3>
             <p class="service-tagline">Regeneración con tu propio plasma</p>
             <p class="service-benefits">
               Estimula colágeno natural. Mejora textura y luminosidad. Usamos tu
               propio plasma, sin químicos.
             </p>
-            <button class="service-cta" data-gtm-event="click_service_prp">
-              Quiero este tratamiento
-            </button>
+            <div class="service-buttons">
+              <button
+                class="service-cta-schedule"
+                data-gtm-event="click_schedule_direct"
+                data-gtm-service="prp"
+                data-schedule-link="https://nurse-glow-up.getskedu.com/"
+              >
+                Agendar Ahora
+              </button>
+              <button
+                class="service-cta-secondary"
+                data-gtm-event="click_service_prp"
+              >
+                Consultar por WhatsApp
+              </button>
+            </div>
           </div>
 
           <div class="service-detailed-card fade-in-up">
             <div class="benefit-badges">
               <span class="badge badge-new">Nuevo</span>
             </div>
-            <div class="service-number">03</div>
-            <h3>Lipoláser</h3>
+
+            <h3 id="lipolaser-service">Lipoláser</h3>
             <p class="service-tagline">Define tu figura sin dolor</p>
             <p class="service-benefits">
               Reduce medidas sin cirugía. Moldea contorno corporal. Tecnología
               láser segura y efectiva.
             </p>
-            <button
-              class="service-cta"
-              data-gtm-event="click_service_lipolaser"
-            >
-              Quiero este tratamiento
-            </button>
+            <div class="service-buttons">
+              <button
+                class="service-cta-schedule"
+                data-gtm-event="click_schedule_direct"
+                data-gtm-service="lipolaser"
+                data-schedule-link="https://nurse-glow-up.getskedu.com/"
+              >
+                Agendar Ahora
+              </button>
+              <button
+                class="service-cta-secondary"
+                data-gtm-event="click_service_lipolaser"
+              >
+                Consultar por WhatsApp
+              </button>
+            </div>
           </div>
 
           <div class="service-detailed-card fade-in-up">
-            <div class="service-number">04</div>
-            <h3>Radiofrecuencia</h3>
+            <h3 id="radiofrecuencia-service">Radiofrecuencia</h3>
             <p class="service-tagline">Piel más firme y elástica</p>
             <p class="service-benefits">
               Reafirma tu piel naturalmente. Suaviza líneas de expresión. Calor
               controlado, sin molestias.
             </p>
-            <button
-              class="service-cta"
-              data-gtm-event="click_service_radiofrecuencia"
-            >
-              Quiero este tratamiento
-            </button>
+            <div class="service-buttons">
+              <button
+                class="service-cta-schedule"
+                data-gtm-event="click_schedule_direct"
+                data-gtm-service="radiofrecuencia"
+                data-schedule-link="https://nurse-glow-up.getskedu.com/"
+              >
+                Agendar Ahora
+              </button>
+              <button
+                class="service-cta-secondary"
+                data-gtm-event="click_service_radiofrecuencia"
+              >
+                Consultar por WhatsApp
+              </button>
+            </div>
           </div>
 
           <div class="service-detailed-card fade-in-up">
-            <div class="service-number">05</div>
-            <h3>Cavitación</h3>
+            <h3 id="cavitacion-service">Cavitación</h3>
             <p class="service-tagline">Adiós a la grasa localizada</p>
             <p class="service-benefits">
               Elimina grasa localizada sin cirugía. Resultados desde la primera
               sesión. Procedimiento cómodo y seguro.
             </p>
-            <button
-              class="service-cta"
-              data-gtm-event="click_service_cavitacion"
-            >
-              Quiero este tratamiento
-            </button>
+            <div class="service-buttons">
+              <button
+                class="service-cta-schedule"
+                data-gtm-event="click_schedule_direct"
+                data-gtm-service="cavitacion"
+                data-schedule-link="https://nurse-glow-up.getskedu.com/"
+              >
+                Agendar Ahora
+              </button>
+              <button
+                class="service-cta-secondary"
+                data-gtm-event="click_service_cavitacion"
+              >
+                Consultar por WhatsApp
+              </button>
+            </div>
           </div>
 
           <div class="service-detailed-card fade-in-up">
-            <div class="service-number">06</div>
-            <h3>Vacumterapia</h3>
+            <h3 id="vacumterapia-service">Vacumterapia</h3>
             <p class="service-tagline">Moldea y detox al mismo tiempo</p>
             <p class="service-benefits">
               Drena líquidos retenidos. Mejora circulación. Potencia otros
               tratamientos que realices.
             </p>
-            <button
-              class="service-cta"
-              data-gtm-event="click_service_vacumterapia"
-            >
-              Quiero este tratamiento
-            </button>
+            <div class="service-buttons">
+              <button
+                class="service-cta-schedule"
+                data-gtm-event="click_schedule_direct"
+                data-gtm-service="vacumterapia"
+                data-schedule-link="https://nurse-glow-up.getskedu.com/"
+              >
+                Agendar Ahora
+              </button>
+              <button
+                class="service-cta-secondary"
+                data-gtm-event="click_service_vacumterapia"
+              >
+                Consultar por WhatsApp
+              </button>
+            </div>
           </div>
         </div>
 
         <!-- CTA Intermedio -->
         <div class="cta-intermedio">
           <div class="cta-content-simple">
-            <h3>¿Tienes dudas sobre cuál tratamiento elegir?</h3>
-            <p>Agenda tu consulta gratuita y te ayudamos a decidir</p>
+            <h3>¿No sabes por dónde empezar tu transformación?</h3>
+            <p>Hablemos. Diseñamos contigo el plan ideal para tu cuerpo.</p>
             <div class="cta-buttons-group">
               <button
                 class="cta-primary"
@@ -998,10 +1065,11 @@
       <div class="container">
         <div class="form-content">
           <div class="form-text">
-            <h2>Conversemos sobre tus objetivos</h2>
+            <h2>Agenda tu evaluación gratuita con nuestras especialistas</h2>
             <p>
-              Déjanos tus datos y te contactamos para coordinar tu consulta
-              gratuita.
+              Déjanos tus datos y nuestro equipo te contactará por WhatsApp para
+              coordinar una evaluación sin costo en nuestro centro, a pasos del
+              Metro Santa Lucía.
             </p>
           </div>
           <form id="leadForm" class="smart-form" data-gtm-event="submit_form">
@@ -1414,12 +1482,14 @@
             <div class="footer-section">
               <h4>Servicios</h4>
               <ul>
-                <li><a href="#servicios">Mesoterapia</a></li>
-                <li><a href="#servicios">Plasma Rico en Plaquetas (PRP)</a></li>
-                <li><a href="#servicios">Lipoláser</a></li>
-                <li><a href="#servicios">Radiofrecuencia</a></li>
-                <li><a href="#servicios">Cavitación</a></li>
-                <li><a href="#servicios">Vacumterapia</a></li>
+                <li><a href="#mesoterapia-service">Mesoterapia</a></li>
+                <li>
+                  <a href="#prp-service">Plasma Rico en Plaquetas (PRP)</a>
+                </li>
+                <li><a href="#lipolaser-service">Lipoláser</a></li>
+                <li><a href="#radiofrecuencia-service">Radiofrecuencia</a></li>
+                <li><a href="#cavitacion-service">Cavitación</a></li>
+                <li><a href="#vacumterapia-service">Vacumterapia</a></li>
               </ul>
             </div>
             <div class="footer-section">
@@ -1515,7 +1585,9 @@
     <!-- Mobile Sticky CTA -->
     <div class="mobile-sticky-cta" id="mobileCTA">
       <div class="cta-content">
-        <div class="cta-text">¡Reserva tu evaluación gratuita!</div>
+        <div class="cta-text">
+          ¡Cupos limitados! Reserva tu evaluación gratuita
+        </div>
         <button
           class="cta-button"
           onclick="document.getElementById('contacto').scrollIntoView()"

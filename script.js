@@ -1186,7 +1186,9 @@ let formState = {
 
 // Configurar selección previa de servicios desde botones superiores
 function setupServicePreselection() {
-  const serviceButtons = document.querySelectorAll(".service-cta");
+  const serviceButtons = document.querySelectorAll(
+    ".service-cta, .service-cta-secondary"
+  );
 
   serviceButtons.forEach((button) => {
     button.addEventListener("click", function (e) {
@@ -1849,7 +1851,9 @@ function initEnhancedHoverEffects() {
   document.addEventListener("click", function (e) {
     if (
       e.target.classList.contains("cta-primary") ||
-      e.target.classList.contains("service-cta")
+      e.target.classList.contains("service-cta") ||
+      e.target.classList.contains("service-cta-schedule") ||
+      e.target.classList.contains("service-cta-secondary")
     ) {
       const button = e.target;
       const rect = button.getBoundingClientRect();
@@ -2521,14 +2525,146 @@ function initMobileMenuAutoClose() {
   }
 }
 
+// Gestión del video del hero
+function initHeroVideo() {
+  const video = document.querySelector(".hero-background-video");
+  const container = document.querySelector(".hero-video-container");
+
+  if (!video || !container) return;
+
+  // Verificar soporte para reduced motion
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    video.style.display = "none";
+    container.classList.add("no-video");
+    return;
+  }
+
+  // Función para manejar el autoplay
+  const handleAutoplay = () => {
+    const playPromise = video.play();
+
+    if (playPromise !== undefined) {
+      playPromise
+        .then(() => {
+          console.log("Video del hero iniciado correctamente");
+          video.classList.add("loaded");
+        })
+        .catch((error) => {
+          console.log("Autoplay bloqueado por el navegador:", error);
+          // Intentar reproducir sin sonido
+          video.muted = true;
+          video
+            .play()
+            .then(() => {
+              video.classList.add("loaded");
+            })
+            .catch(() => {
+              console.log("No se pudo reproducir el video automáticamente");
+              container.classList.add("no-video");
+            });
+        });
+    }
+  };
+
+  // Intersection Observer para optimizar rendimiento
+  const videoObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          if (video.paused && video.readyState >= 2) {
+            handleAutoplay();
+          }
+        } else {
+          // Pausar video cuando no es visible para ahorrar recursos
+          if (!video.paused) {
+            video.pause();
+          }
+        }
+      });
+    },
+    {
+      threshold: 0.1,
+      rootMargin: "50px",
+    }
+  );
+
+  // Event listener para cuando el video está listo
+  video.addEventListener("loadeddata", () => {
+    video.classList.add("loaded");
+    handleAutoplay();
+  });
+
+  // Event listener para cuando puede reproducirse
+  video.addEventListener("canplay", () => {
+    if (video.paused) {
+      handleAutoplay();
+    }
+  });
+
+  // Event listener para reiniciar loop si falla
+  video.addEventListener("ended", () => {
+    video.currentTime = 0;
+    handleAutoplay();
+  });
+
+  // Event listener para errores
+  video.addEventListener("error", (e) => {
+    console.error("Error en el video del hero:", e);
+    container.classList.add("no-video");
+  });
+
+  // Observar el video para performance
+  videoObserver.observe(video);
+
+  // Inicializar si ya está cargado
+  if (video.readyState >= 2) {
+    video.classList.add("loaded");
+    handleAutoplay();
+  }
+
+  // Preload del video para mejor UX
+  video.load();
+}
+
 // Inicializar funcionalidades de reels
 document.addEventListener("DOMContentLoaded", function () {
   initReelsInteractions();
   initReelsAnimation();
   initInstagramTracking();
   initMobileMenuAutoClose();
+  setupDirectScheduling(); // Inicializar botones de agendamiento directo
+  initHeroVideo(); // Inicializar video del hero
   showWhatsAppTooltip("¡Hola! ¿En qué puedo ayudarte?");
 });
+
+// Configurar botones de agendamiento directo
+function setupDirectScheduling() {
+  const scheduleButtons = document.querySelectorAll(".service-cta-schedule");
+
+  scheduleButtons.forEach((button) => {
+    button.addEventListener("click", function (e) {
+      e.preventDefault();
+
+      const scheduleLink = this.getAttribute("data-schedule-link");
+      const serviceName = this.getAttribute("data-gtm-service");
+
+      if (scheduleLink) {
+        const gtmEventData = {
+          service: serviceName,
+          schedule_link: scheduleLink,
+          timestamp: new Date().toISOString(),
+          location: "services_section",
+        };
+
+        gtmTrack("click_schedule_direct", gtmEventData);
+
+        window.open(scheduleLink, "_blank", "noopener,noreferrer");
+      } else {
+        console.error("No se encontró el link de agendamiento en el botón");
+      }
+    });
+  });
+}
 
 // Función global para usar desde otros lugares
 window.sendWhatsAppMessage = sendWhatsAppMessage;
@@ -2537,3 +2673,5 @@ window.fillTestData = fillTestData;
 window.clearFormData = clearFormData;
 window.debugFormState = debugFormState;
 window.getFormData = getFormData;
+window.setupDirectScheduling = setupDirectScheduling;
+window.initHeroVideo = initHeroVideo;

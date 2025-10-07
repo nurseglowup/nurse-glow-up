@@ -1505,6 +1505,104 @@ p {
   box-shadow: var(--shadow-md);
 }
 
+/* Service Buttons Container */
+.service-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: auto;
+}
+
+/* Service Schedule Button */
+.service-cta-schedule {
+  background: var(--gradient-sunset);
+  color: white;
+  border: none;
+  padding: 0.875rem 2rem;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+}
+
+.service-cta-schedule::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: left 0.5s ease;
+}
+
+.service-cta-schedule:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: var(--shadow-purple);
+}
+
+.service-cta-schedule:hover::before {
+  left: 100%;
+}
+
+.service-cta-schedule:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+/* Service Secondary Button (WhatsApp) */
+.service-cta-secondary {
+  background: transparent;
+  color: var(--primary-color);
+  padding: 0.5rem 2rem;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+}
+
+.service-cta-secondary::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: var(--primary-color);
+  transition: left 0.3s ease;
+  z-index: -1;
+}
+
+.service-cta-secondary:hover {
+  color: white;
+  border-color: var(--primary-color);
+  transform: translateY(-1px);
+}
+
+.service-cta-secondary:hover::before {
+  left: 0;
+}
+
+.service-cta-secondary:active {
+  transform: translateY(0) scale(0.98);
+}
+
 /* CTA Intermedio */
 .cta-intermedio {
   background: var(--bg-secondary);
@@ -3382,6 +3480,18 @@ p {
     font-size: 0.9rem;
     line-height: 1.3;
     text-align: center;
+  }
+
+  /* Service buttons mobile */
+  .service-buttons {
+    gap: 0.5rem;
+  }
+
+  .service-cta,
+  .service-cta-schedule,
+  .service-cta-secondary {
+    padding: 0.875rem 1.5rem;
+    font-size: 0.85rem;
   }
 
   /* Específico para el botón del formulario */
