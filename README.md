@@ -190,7 +190,7 @@ cd nurse-glow-up
 // En script.js, actualizar:
 const WHATSAPP_NUMBER = "56975730668";
 const BUSINESS_NAME = "Nurse Glow Up";
-const LOCATION = "Santiago Centro";
+const LOCATION = "Santiago";
 ```
 
 ### **4. Deploy:**
@@ -395,7 +395,7 @@ fbq("track", "Lead", {
     "@context": "https://schema.org",
     "@type": "MedicalBusiness",
     "name": "Nurse Glow Up",
-    "address": "Santiago Centro, Chile",
+    "address": "Santiago, Chile",
     "telephone": "+56975730668"
   }
 </script>
@@ -451,7 +451,7 @@ console.log(typeof fbq);
 ### **Centro Nurse Glow Up:**
 
 - **📱 WhatsApp:** +56975730668
-- **📍 Dirección:** Metro Santa Lucía, Santiago Centro
+- **📍 Dirección:** Metro Santa Lucía, Santiago
 - **🕒 Horarios:** Lun-Vie 9:00-19:00 • Sáb 9:00-14:00
 - **💻 Website:** [Tu dominio]
 

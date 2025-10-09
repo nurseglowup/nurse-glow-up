@@ -5,15 +5,15 @@
       "@type": "MedicalBusiness",
       "@id": "https://nurseglowup.cl/#medicalbusiness",
       "name": "Nurse Glow Up",
-      "alternateName": "Centro Estético Santiago Centro Metro Santa Lucía",
-      "description": "Centro estético profesional en Santiago Centro, Metro Santa Lucía. Especialistas en mesoterapia facial, PRP plasma rico en plaquetas, lipoláser no invasivo, radiofrecuencia facial y tratamientos corporales en Santiago Chile.",
+      "alternateName": "Centro Estético Santiago Metro Santa Lucía",
+      "description": "Centro estético profesional en Santiago, Metro Santa Lucía. Especialistas en mesoterapia facial, PRP plasma rico en plaquetas, lipoláser no invasivo, radiofrecuencia facial y tratamientos corporales en Santiago Chile.",
       "url": "https://nurseglowup.cl",
       "telephone": "+56975730668",
       "email": "contacto@nurseglowup.cl",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Santiago Centro, cerca Metro Santa Lucía",
-        "addressLocality": "Santiago Centro",
+        "streetAddress": "Santiago, cerca Metro Santa Lucía",
+        "addressLocality": "Santiago",
         "addressRegion": "Región Metropolitana",
         "postalCode": "7500000",
         "addressCountry": "CL"
@@ -251,8 +251,8 @@
       "email": "contacto@nurseglowup.cl",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Santiago Centro, cerca Metro Santa Lucía",
-        "addressLocality": "Santiago Centro",
+        "streetAddress": "Santiago, cerca Metro Santa Lucía",
+        "addressLocality": "Santiago",
         "addressRegion": "Región Metropolitana",
         "postalCode": "7500000",
         "addressCountry": "CL"
@@ -288,15 +288,15 @@
           "name": "¿Cuánto cuesta la mesoterapia facial en Santiago?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "El precio de la mesoterapia facial en Santiago varía entre $45.000 y $80.000 por sesión. En Nurse Glow Up, ubicados en Santiago Centro cerca del Metro Santa Lucía, ofrecemos evaluación gratuita y planes de tratamiento personalizados."
+            "text": "El precio de la mesoterapia facial en Santiago varía entre $45.000 y $80.000 por sesión. En Nurse Glow Up, ubicados en Santiago cerca del Metro Santa Lucía, ofrecemos evaluación gratuita y planes de tratamiento personalizados."
           }
         },
         {
           "@type": "Question",
-          "name": "¿Dónde hacer PRP facial en Santiago Centro?",
+          "name": "¿Dónde hacer PRP facial en Santiago?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "En Nurse Glow Up, centro estético profesional ubicado en Santiago Centro cerca del Metro Santa Lucía, realizamos PRP facial con tecnología de vanguardia. Somos especialistas en plasma rico en plaquetas con más de 850 pacientes satisfechos."
+            "text": "En Nurse Glow Up, centro estético profesional ubicado en Santiago cerca del Metro Santa Lucía, realizamos PRP facial con tecnología de vanguardia. Somos especialistas en plasma rico en plaquetas con más de 850 pacientes satisfechos."
           }
         },
         {
@@ -450,7 +450,7 @@
       "@type": "Service",
       "@id": "https://nurseglowup.cl/#services",
       "name": "Tratamientos Estéticos No Invasivos",
-      "description": "Servicios de medicina estética avanzada en Santiago Centro",
+      "description": "Servicios de medicina estética avanzada en Santiago",
       "provider": {
         "@id": "https://nurseglowup.cl/#medicalbusiness"
       },

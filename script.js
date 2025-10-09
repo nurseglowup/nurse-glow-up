@@ -914,7 +914,7 @@ function initSocialProofPopup() {
     "Las Condes",
     "Providencia",
     "Ñuñoa",
-    "Santiago Centro",
+    "Santiago",
     "Vitacura",
     "La Reina",
     "Lo Barnechea",
@@ -2546,11 +2546,9 @@ function initHeroVideo() {
     if (playPromise !== undefined) {
       playPromise
         .then(() => {
-          console.log("Video del hero iniciado correctamente");
           video.classList.add("loaded");
         })
         .catch((error) => {
-          console.log("Autoplay bloqueado por el navegador:", error);
           // Intentar reproducir sin sonido
           video.muted = true;
           video
@@ -2559,7 +2557,6 @@ function initHeroVideo() {
               video.classList.add("loaded");
             })
             .catch(() => {
-              console.log("No se pudo reproducir el video automáticamente");
               container.classList.add("no-video");
             });
         });
@@ -2609,7 +2606,6 @@ function initHeroVideo() {
 
   // Event listener para errores
   video.addEventListener("error", (e) => {
-    console.error("Error en el video del hero:", e);
     container.classList.add("no-video");
   });
 
@@ -2634,6 +2630,8 @@ document.addEventListener("DOMContentLoaded", function () {
   initMobileMenuAutoClose();
   setupDirectScheduling(); // Inicializar botones de agendamiento directo
   initHeroVideo(); // Inicializar video del hero
+  initBeforeAfterSlider(); // Inicializar slider de comparación antes/después
+  initComparisonCTATracking(); // Inicializar tracking del CTA de comparación
   showWhatsAppTooltip("¡Hola! ¿En qué puedo ayudarte?");
 });
 
@@ -2659,11 +2657,396 @@ function setupDirectScheduling() {
         gtmTrack("click_schedule_direct", gtmEventData);
 
         window.open(scheduleLink, "_blank", "noopener,noreferrer");
-      } else {
-        console.error("No se encontró el link de agendamiento en el botón");
       }
     });
   });
+}
+
+// ========================================
+// BEFORE/AFTER COMPARISON SLIDER
+// ========================================
+
+function initBeforeAfterSlider() {
+  const sliderContainer = document.querySelector(".before-after-slider");
+  if (!sliderContainer) return;
+
+  const slides = document.querySelectorAll(".slider-slide");
+  const dots = document.querySelectorAll(".dot");
+  const prevBtn = document.querySelector(".prev-btn");
+  const nextBtn = document.querySelector(".next-btn");
+
+  let currentSlide = 0;
+  let isAnimating = false;
+
+  // Initialize comparison sliders for each slide
+  slides.forEach((slide, index) => {
+    initComparisonSlider(slide, index);
+  });
+
+  // Navigation functions
+  function goToSlide(slideIndex) {
+    if (isAnimating || slideIndex === currentSlide) return;
+
+    isAnimating = true;
+
+    // Remove active class from current slide and dot
+    slides[currentSlide].classList.remove("active");
+    dots[currentSlide].classList.remove("active");
+
+    // Add active class to new slide and dot
+    currentSlide = slideIndex;
+    slides[currentSlide].classList.add("active");
+    dots[currentSlide].classList.add("active");
+
+    // Update navigation buttons
+    updateNavButtons();
+
+    // Track slide change
+    const treatmentType = slides[currentSlide].getAttribute("data-treatment");
+    gtmTrack("view_before_after_slide", {
+      slide_index: currentSlide,
+      treatment: treatmentType,
+      location: "comparison_slider",
+    });
+
+    setTimeout(() => {
+      isAnimating = false;
+    }, 500);
+  }
+
+  function nextSlide() {
+    const nextIndex = (currentSlide + 1) % slides.length;
+    goToSlide(nextIndex);
+  }
+
+  function prevSlide() {
+    const prevIndex = (currentSlide - 1 + slides.length) % slides.length;
+    goToSlide(prevIndex);
+  }
+
+  function updateNavButtons() {
+    /*prevBtn.disabled = currentSlide === 0;
+    nextBtn.disabled = currentSlide === slides.length - 1;*/
+  }
+
+  // Event listeners
+  /*
+  nextBtn.addEventListener("click", () => {
+    nextSlide();
+    gtmTrack("click_slider_next", {
+      current_slide: currentSlide,
+      location: "comparison_slider",
+    });
+  });
+
+  prevBtn.addEventListener("click", () => {
+    prevSlide();
+    gtmTrack("click_slider_prev", {
+      current_slide: currentSlide,
+      location: "comparison_slider",
+    });
+  });
+  */
+
+  dots.forEach((dot, index) => {
+    dot.addEventListener("click", () => {
+      goToSlide(index);
+      gtmTrack("click_slider_dot", {
+        slide_index: index,
+        location: "comparison_slider",
+      });
+    });
+  });
+
+  // Keyboard navigation
+  document.addEventListener("keydown", (e) => {
+    if (!sliderContainer.matches(":hover")) return;
+
+    if (e.key === "ArrowLeft") {
+      prevSlide();
+    } else if (e.key === "ArrowRight") {
+      nextSlide();
+    }
+  });
+
+  // Initialize
+  updateNavButtons();
+
+  // Track initial view
+  gtmTrack("view_before_after_slider", {
+    total_slides: slides.length,
+    location: "comparison_slider",
+  });
+}
+
+function initComparisonSlider(slide, slideIndex) {
+  const wrapper = slide.querySelector(".comparison-wrapper");
+  const handle = slide.querySelector(".slider-handle");
+  const beforeSection = slide.querySelector(".before-section");
+  const afterSection = slide.querySelector(".after-section");
+
+  if (!wrapper || !handle || !beforeSection || !afterSection) return;
+
+  let isDragging = false;
+  let startX = 0;
+  let currentPosition = 50; // Start at 50% (middle)
+
+  function updateComparison(percentage) {
+    // Clamp percentage between 0 and 100
+    percentage = Math.max(0, Math.min(100, percentage));
+
+    // Update clip paths
+    beforeSection.style.clipPath = `inset(0 ${100 - percentage}% 0 0)`;
+    afterSection.style.clipPath = `inset(0 0 0 ${percentage}%)`;
+
+    // Update handle position
+    handle.style.left = `${percentage}%`;
+
+    currentPosition = percentage;
+  }
+
+  function getPercentageFromEvent(e) {
+    const rect = wrapper.getBoundingClientRect();
+    const clientX = e.type.includes("touch") ? e.touches[0].clientX : e.clientX;
+    const x = clientX - rect.left;
+    return (x / rect.width) * 100;
+  }
+
+  // Mouse events
+  handle.addEventListener("mousedown", (e) => {
+    isDragging = true;
+    startX = e.clientX;
+    wrapper.style.cursor = "ew-resize";
+    document.body.style.userSelect = "none";
+
+    gtmTrack("start_comparison_drag", {
+      slide_index: slideIndex,
+      start_position: currentPosition,
+      location: "comparison_slider",
+    });
+  });
+
+  document.addEventListener("mousemove", (e) => {
+    if (!isDragging) return;
+
+    const percentage = getPercentageFromEvent(e);
+    updateComparison(percentage);
+  });
+
+  document.addEventListener("mouseup", () => {
+    if (isDragging) {
+      isDragging = false;
+      wrapper.style.cursor = "ew-resize";
+      document.body.style.userSelect = "";
+
+      gtmTrack("end_comparison_drag", {
+        slide_index: slideIndex,
+        end_position: currentPosition,
+        location: "comparison_slider",
+      });
+    }
+  });
+
+  // Touch events for mobile
+  handle.addEventListener(
+    "touchstart",
+    (e) => {
+      isDragging = true;
+      startX = e.touches[0].clientX;
+
+      gtmTrack("start_comparison_touch", {
+        slide_index: slideIndex,
+        start_position: currentPosition,
+        location: "comparison_slider",
+      });
+    },
+    { passive: true }
+  );
+
+  document.addEventListener(
+    "touchmove",
+    (e) => {
+      if (!isDragging) return;
+
+      e.preventDefault();
+      const percentage = getPercentageFromEvent(e);
+      updateComparison(percentage);
+    },
+    { passive: false }
+  );
+
+  document.addEventListener("touchend", () => {
+    if (isDragging) {
+      isDragging = false;
+
+      gtmTrack("end_comparison_touch", {
+        slide_index: slideIndex,
+        end_position: currentPosition,
+        location: "comparison_slider",
+      });
+    }
+  });
+
+  // Click to position
+  wrapper.addEventListener("click", (e) => {
+    if (e.target === handle || handle.contains(e.target)) return;
+
+    const percentage = getPercentageFromEvent(e);
+    updateComparison(percentage);
+
+    gtmTrack("click_comparison_position", {
+      slide_index: slideIndex,
+      position: percentage,
+      location: "comparison_slider",
+    });
+  });
+
+  // Auto-animate on first view (optional)
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && slideIndex === 0) {
+          // Animate from 0 to 100 and back to 50 for demo effect
+          setTimeout(() => {
+            let pos = 0;
+            const animate = () => {
+              if (pos <= 100) {
+                updateComparison(pos);
+                pos += 2;
+                requestAnimationFrame(animate);
+              } else {
+                // Return to middle
+                setTimeout(() => {
+                  let returnPos = 100;
+                  const returnAnimate = () => {
+                    if (returnPos >= 50) {
+                      updateComparison(returnPos);
+                      returnPos -= 2;
+                      requestAnimationFrame(returnAnimate);
+                    }
+                  };
+                  returnAnimate();
+                }, 500);
+              }
+            };
+            animate();
+          }, 1000);
+
+          observer.unobserve(wrapper);
+        }
+      });
+    },
+    { threshold: 0.5 }
+  );
+
+  observer.observe(wrapper);
+
+  // Initialize at 50%
+  updateComparison(50);
+}
+
+// Auto-advance slider (optional)
+function initSliderAutoAdvance() {
+  const sliderContainer = document.querySelector(".before-after-slider");
+  if (!sliderContainer) return;
+
+  let autoAdvanceInterval;
+  let isUserInteracting = false;
+
+  function startAutoAdvance() {
+    if (isUserInteracting) return;
+
+    autoAdvanceInterval = setInterval(() => {
+      if (!isUserInteracting) {
+        const nextBtn = document.querySelector(".next-btn");
+        if (nextBtn && !nextBtn.disabled) {
+          nextBtn.click();
+        } else {
+          // Go back to first slide
+          const firstDot = document.querySelector(".dot");
+          if (firstDot) firstDot.click();
+        }
+      }
+    }, 5000); // Change slide every 5 seconds
+  }
+
+  function stopAutoAdvance() {
+    if (autoAdvanceInterval) {
+      clearInterval(autoAdvanceInterval);
+      autoAdvanceInterval = null;
+    }
+  }
+
+  // Stop auto-advance when user interacts
+  sliderContainer.addEventListener("mouseenter", () => {
+    isUserInteracting = true;
+    stopAutoAdvance();
+  });
+
+  sliderContainer.addEventListener("mouseleave", () => {
+    isUserInteracting = false;
+    setTimeout(startAutoAdvance, 2000); // Resume after 2 seconds
+  });
+
+  // Start auto-advance
+  setTimeout(startAutoAdvance, 3000); // Start after 3 seconds
+}
+
+// ========================================
+// COMPARISON CTA TRACKING
+// ========================================
+
+function initComparisonCTATracking() {
+  const comparisonCTA = document.querySelector(
+    '[data-gtm-event="click_cta_comparison"]'
+  );
+
+  if (!comparisonCTA) return;
+
+  comparisonCTA.addEventListener("click", function (e) {
+    const location =
+      this.getAttribute("data-gtm-location") || "before_after_slider";
+    const buttonText = this.textContent.trim();
+
+    // Track the CTA click
+    gtmTrack("click_cta_comparison", {
+      cta_location: location,
+      cta_text: buttonText,
+      section: "before_after_comparison",
+      action: "scroll_to_contact",
+      timestamp: new Date().toISOString(),
+      user_journey_stage: "consideration",
+    });
+
+    // Track conversion funnel step
+    gtmTrack("conversion_funnel_step", {
+      step_name: "comparison_cta_click",
+      step_number: 3,
+      funnel_stage: "interest_to_action",
+      source_section: "before_after_slider",
+      timestamp: new Date().toISOString(),
+    });
+  });
+
+  // Track CTA visibility (when it comes into view)
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          gtmTrack("view_comparison_cta", {
+            cta_location: "before_after_slider",
+            visibility_percentage: Math.round(entry.intersectionRatio * 100),
+            timestamp: new Date().toISOString(),
+          });
+
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.5 }
+  );
+
+  observer.observe(comparisonCTA);
 }
 
 // Función global para usar desde otros lugares
@@ -2675,3 +3058,5 @@ window.debugFormState = debugFormState;
 window.getFormData = getFormData;
 window.setupDirectScheduling = setupDirectScheduling;
 window.initHeroVideo = initHeroVideo;
+window.initBeforeAfterSlider = initBeforeAfterSlider;
+window.initComparisonCTATracking = initComparisonCTATracking;
